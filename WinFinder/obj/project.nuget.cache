@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "GrYl7+bZO1I=",
+  "success": true,
+  "projectFilePath": "F:\\coding\\Win-Finder\\winfinder\\WinFinder.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jensr\\.nuget\\packages\\system.configuration.configurationmanager\\10.0.8\\system.configuration.configurationmanager.10.0.8.nupkg.sha512",
+    "C:\\Users\\jensr\\.nuget\\packages\\system.data.oledb\\10.0.8\\system.data.oledb.10.0.8.nupkg.sha512",
+    "C:\\Users\\jensr\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.8\\system.diagnostics.eventlog.10.0.8.nupkg.sha512",
+    "C:\\Users\\jensr\\.nuget\\packages\\system.diagnostics.performancecounter\\10.0.8\\system.diagnostics.performancecounter.10.0.8.nupkg.sha512",
+    "C:\\Users\\jensr\\.nuget\\packages\\system.security.cryptography.protecteddata\\10.0.8\\system.security.cryptography.protecteddata.10.0.8.nupkg.sha512",
+    "C:\\Users\\jensr\\.nuget\\packages\\system.threading.accesscontrol\\10.0.8\\system.threading.accesscontrol.10.0.8.nupkg.sha512"
+  ],
+  "logs": []
+}

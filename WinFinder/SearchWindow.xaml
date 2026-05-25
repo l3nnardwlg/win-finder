@@ -1,0 +1,148 @@
+<Window x:Class="WinFinder.SearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Win-Finder"
+        Width="660" MinHeight="70"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Result item template -->
+        <DataTemplate x:Key="ResultTemplate">
+            <Grid Margin="6,4" Cursor="Hand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="20"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           Foreground="#CCFFFFFF"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                               Foreground="White" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Subtitle}" FontSize="11"
+                               Foreground="#99FFFFFF" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding Category}" FontSize="10"
+                           Foreground="#66FFFFFF" VerticalAlignment="Center" Margin="6,0"/>
+            </Grid>
+        </DataTemplate>
+
+        <!-- ListBox ohne Scrollbar-Styling-Probleme -->
+        <Style x:Key="GlassListBox" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Bd" Background="Transparent"
+                                            CornerRadius="8" Margin="4,1">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="#22FFFFFF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Outer shadow border -->
+    <Border Margin="18" CornerRadius="18"
+            Background="#CC111827"
+            BorderBrush="#44FFFFFF"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="0" Color="#000000" Opacity="0.7"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <!-- Search bar row -->
+            <Grid Margin="14,14,14,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Magnifier Icon -->
+                <TextBlock Grid.Column="0" Text="&#x1F50D;" FontSize="20"
+                           VerticalAlignment="Center" Margin="2,0,8,0" Opacity="0.7"/>
+
+                <!-- TextBox -->
+                <TextBox x:Name="SearchBox" Grid.Column="1"
+                         FontSize="20" FontWeight="Light"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Foreground="White"
+                         CaretBrush="White"
+                         VerticalAlignment="Center"
+                         FocusVisualStyle="{x:Null}"
+                         TextChanged="SearchBox_TextChanged"
+                         KeyDown="SearchBox_KeyDown"
+                         HorizontalAlignment="Stretch">
+                    <TextBox.Template>
+                        <ControlTemplate TargetType="TextBox">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          VerticalAlignment="Center"
+                                          Padding="0"/>
+                        </ControlTemplate>
+                    </TextBox.Template>
+                </TextBox>
+
+                <!-- Placeholder -->
+                <TextBlock Grid.Column="1" Text="Suche nach Programmen, Dateien, Web..."
+                           FontSize="18" FontWeight="Light"
+                           Foreground="#55FFFFFF"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False"
+                           x:Name="Placeholder"/>
+
+                <!-- Escape hint -->
+                <Border Grid.Column="2" Background="#22FFFFFF" CornerRadius="4"
+                        Padding="5,2" VerticalAlignment="Center">
+                    <TextBlock Text="ESC" FontSize="11" Foreground="#88FFFFFF"/>
+                </Border>
+            </Grid>
+
+            <!-- Divider -->
+            <Rectangle x:Name="Divider" Height="1" Fill="#22FFFFFF"
+                       Margin="14,0" Visibility="Collapsed"/>
+
+            <!-- Results list -->
+            <ListBox x:Name="ResultsList"
+                     Style="{StaticResource GlassListBox}"
+                     ItemTemplate="{StaticResource ResultTemplate}"
+                     MaxHeight="420"
+                     Margin="6,6,6,10"
+                     Visibility="Collapsed"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     MouseDoubleClick="ResultsList_MouseDoubleClick"
+                     PreviewKeyDown="ResultsList_KeyDown"/>
+        </StackPanel>
+    </Border>
+</Window>
